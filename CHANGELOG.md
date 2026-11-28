@@ -1,5 +1,9 @@
 # Changelog — CarryStackerBalanced [DG Fork]
 
+## [1.0.4] - 2026-11-28
+### Corrigido
+- **Interação bloqueada ao carregar bolsa (`lua/interactionext.lua`):** `BaseInteractionExt` / `UseInteractionExt` (usados por pilhas de dinheiro, ouro, joias, cocaína, etc.) checavam `managers.player:is_carrying()` diretamente em `_interact_blocked` em vez de `can_carry()`. Adicionado hook em `lib/units/interactions/interactionext` para liberar a interação respeitando o limite de peso/capacidade do `CarryStackerBalanced`.
+
 ## [1.0.3] - 2026-11-28
 ### Balanceado
 - **Sinergia Combo Completo (`Transporter Aced + Iron Man Aced + ICTV`):** Atinge capacidade `4.00`, permitindo carregar **2 ouros (`2.50`)** ou **2 motores (`3.50`/`4.00`)**.

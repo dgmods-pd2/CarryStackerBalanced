@@ -4,7 +4,7 @@
 	"description": "Permite carregar multiplas bolsas de acordo com o peso, armadura equipada e skills Transporter / Juggernaut / Iron Man (compativel com Restoration Mod e Monkeepers).",
 	"author": "DG / enragedpixel (Carry-Stacker-Reloaded base)",
 	"contact": "https://github.com/dgmods-pd2/CarryStackerBalanced",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"priority": 5,
 	"color": "0.2 0.75 1",
 	"updates": [
@@ -19,6 +19,7 @@
 		{ "hook_id": "lib/managers/localizationmanager", "script_path": "lua/localizationmanager.lua" },
 		{ "hook_id": "lib/managers/playermanager", "script_path": "lua/playermanager.lua" },
 		{ "hook_id": "lib/managers/hud/hudtemp", "script_path": "lua/hudtemp.lua" },
-		{ "hook_id": "lib/units/beings/player/states/playercarry", "script_path": "lua/playercarry.lua" }
+		{ "hook_id": "lib/units/beings/player/states/playercarry", "script_path": "lua/playercarry.lua" },
+		{ "hook_id": "lib/units/interactions/interactionext", "script_path": "lua/interactionext.lua" }
 	]
 }
