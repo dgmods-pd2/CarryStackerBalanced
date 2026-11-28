@@ -1,5 +1,9 @@
 # Changelog — CarryStackerBalanced [DG Fork]
 
+## [1.0.5] - 2026-11-28
+### Corrigido
+- **Segurança no swap da pilha (`lua/playermanager.lua`):** `clear_carry` agora protege a troca com `pcall` (impedindo que `_internal_swap` fique travado em `true` após qualquer erro) e evita forçar estado `'carry'` se o jogador estiver caído/preso.
+
 ## [1.0.4] - 2026-11-28
 ### Corrigido
 - **Interação bloqueada ao carregar bolsa (`lua/interactionext.lua`):** `BaseInteractionExt` / `UseInteractionExt` (usados por pilhas de dinheiro, ouro, joias, cocaína, etc.) checavam `managers.player:is_carrying()` diretamente em `_interact_blocked` em vez de `can_carry()`. Adicionado hook em `lib/units/interactions/interactionext` para liberar a interação respeitando o limite de peso/capacidade do `CarryStackerBalanced`.
