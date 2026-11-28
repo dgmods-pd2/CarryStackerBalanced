@@ -1,5 +1,13 @@
 # Changelog — CarryStackerBalanced [DG Fork]
 
+## [1.0.1] - 2026-11-27
+### Balanceado
+- **Redução dos bônus de capacidade (`lua/core.lua`):**
+  - **Transporter:** `+0.25` Basic / `+0.25` Aced (total `+0.50`).
+  - **Iron Man:** `+0.25`.
+  - **Armaduras:** Flak `+0.15`, CTV `+0.25`, ICTV `+0.50` (teto máximo `2.25` com combo completo — impede carregar 2 ouros ao mesmo tempo).
+- **Penalidade de velocidade:** Aumentada de `-12%` para `-15%` por bolsa extra (mínimo `50%`).
+
 ## [1.0.0] - 2026-11-27
 ### Adicionado
 - **Empilhamento de Bolsas Balanceado (`lua/core.lua`, `lua/playermanager.lua`):**

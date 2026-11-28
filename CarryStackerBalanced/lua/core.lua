@@ -14,9 +14,9 @@ _G.CarryStackerBalanced = {
 		being = 1.0
 	},
 	ARMOR_BONUS = {
-		level_5 = 0.25, -- Flak Jacket
-		level_6 = 0.50, -- CTV
-		level_7 = 1.00  -- ICTV
+		level_5 = 0.15, -- Flak Jacket
+		level_6 = 0.25, -- CTV
+		level_7 = 0.50  -- ICTV
 	}
 }
 
@@ -52,15 +52,15 @@ function CSB:get_max_capacity()
 
 	-- Transporter (pack_mule in Restoration Mod / vanilla)
 	if pm:has_category_upgrade("player", "armor_carry_bonus") or pm:has_category_upgrade("carry", "interact_speed_multiplier") then
-		cap = cap + 0.5
+		cap = cap + 0.25
 	end
 	if pm:has_category_upgrade("carry", "movement_penalty_nullifier") or pm:has_category_upgrade("carry", "throw_distance_multiplier") then
-		cap = cap + 0.5
+		cap = cap + 0.25
 	end
 
-	-- Iron Man (Restoration Mod: player_unpierceable_armor / player_health_multiplier)
+	-- Iron Man (Restoration Mod: player_unpierceable_armor)
 	if pm:has_category_upgrade("player", "unpierceable_armor") then
-		cap = cap + 0.5
+		cap = cap + 0.25
 	end
 
 	-- Heavy Armor equipped (CTV / ICTV / Flak)
@@ -94,7 +94,7 @@ function CSB:get_speed_multiplier()
 	if extra <= 0 then
 		return 1.0
 	end
-	return math.max(0.55, 1.0 - (extra * 0.12))
+	return math.max(0.50, 1.0 - (extra * 0.15))
 end
 
 function CSB:reset()
