@@ -16,7 +16,7 @@ _G.CarryStackerBalanced = {
 	ARMOR_BONUS = {
 		level_5 = 0.15, -- Flak Jacket
 		level_6 = 0.25, -- CTV
-		level_7 = 0.50  -- ICTV
+		level_7 = 0.75  -- ICTV
 	}
 }
 
@@ -50,26 +50,36 @@ function CSB:get_max_capacity()
 		return cap
 	end
 
+	local has_transporter_basic = pm:has_category_upgrade("player", "armor_carry_bonus") or pm:has_category_upgrade("carry", "interact_speed_multiplier")
+	local has_transporter_aced = pm:has_category_upgrade("carry", "movement_penalty_nullifier") or pm:has_category_upgrade("carry", "throw_distance_multiplier")
+	local has_iron_basic = pm:has_category_upgrade("player", "unpierceable_armor")
+	local has_iron_aced = pm:has_category_upgrade("player", "armor_full_damage_absorb")
+
 	-- Transporter (pack_mule in Restoration Mod / vanilla)
-	if pm:has_category_upgrade("player", "armor_carry_bonus") or pm:has_category_upgrade("carry", "interact_speed_multiplier") then
+	if has_transporter_basic then
 		cap = cap + 0.25
 	end
-	if pm:has_category_upgrade("carry", "movement_penalty_nullifier") or pm:has_category_upgrade("carry", "throw_distance_multiplier") then
+	if has_transporter_aced then
 		cap = cap + 0.25
 	end
 
 	-- Iron Man (Restoration Mod: Basic = unpierceable_armor, Aced = armor_full_damage_absorb)
-	if pm:has_category_upgrade("player", "unpierceable_armor") then
-		cap = cap + 0.10
+	if has_iron_basic then
+		cap = cap + 0.25
 	end
-	if pm:has_category_upgrade("player", "armor_full_damage_absorb") then
-		cap = cap + 0.15
+	if has_iron_aced then
+		cap = cap + 0.25
 	end
 
 	-- Heavy Armor equipped (CTV / ICTV / Flak)
 	local armor_id = managers.blackmarket and managers.blackmarket:equipped_armor()
 	if armor_id and self.ARMOR_BONUS[armor_id] then
 		cap = cap + self.ARMOR_BONUS[armor_id]
+	end
+
+	-- Full Tank Combo (Transporter Aced + Iron Man Aced + ICTV): allows 2 gold / 2 engines (4.00)
+	if has_transporter_aced and has_iron_aced and armor_id == "level_7" then
+		cap = cap + 1.25
 	end
 
 	return cap
