@@ -1,5 +1,11 @@
 # Changelog — CarryStackerBalanced [DG Fork]
 
+## [1.0.6] - 2026-11-28
+### Corrigido
+- **Detecção de `player == nil` e prioridade de carregamento (`lua/interactionext.lua`, `mod.txt`):**
+  - Quando o motor chama `_interact_blocked(nil)`, agora trata corretamente como jogador local e também verifica `self._tweak_data.carry_id ~= nil` além de `blocked_hint == "carry_block"`.
+  - Prioridade alterada para `-5` para carregar depois de `VanillaHUD Plus`, `Keepers` e `Restoration Mod`.
+
 ## [1.0.5] - 2026-11-28
 ### Corrigido
 - **Segurança no swap da pilha (`lua/playermanager.lua`):** `clear_carry` agora protege a troca com `pcall` (impedindo que `_internal_swap` fique travado em `true` após qualquer erro) e evita forçar estado `'carry'` se o jogador estiver caído/preso.
