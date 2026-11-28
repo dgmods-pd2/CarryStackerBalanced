@@ -58,9 +58,12 @@ function CSB:get_max_capacity()
 		cap = cap + 0.25
 	end
 
-	-- Iron Man (Restoration Mod: player_unpierceable_armor)
+	-- Iron Man (Restoration Mod: Basic = unpierceable_armor, Aced = armor_full_damage_absorb)
 	if pm:has_category_upgrade("player", "unpierceable_armor") then
-		cap = cap + 0.25
+		cap = cap + 0.10
+	end
+	if pm:has_category_upgrade("player", "armor_full_damage_absorb") then
+		cap = cap + 0.15
 	end
 
 	-- Heavy Armor equipped (CTV / ICTV / Flak)

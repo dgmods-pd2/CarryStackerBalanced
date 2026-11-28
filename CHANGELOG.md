@@ -1,5 +1,9 @@
 # Changelog — CarryStackerBalanced [DG Fork]
 
+## [1.0.2] - 2026-11-27
+### Balanceado
+- **Iron Man dividido em Basic e Aced (`lua/core.lua`):** Agora concede `+0.10` no Basic (`player_unpierceable_armor`) e `+0.15` no Aced (`player_armor_full_damage_absorb`), exigindo o Aced para atingir `1.75` com ICTV (1 pesada + 1 leve).
+
 ## [1.0.1] - 2026-11-27
 ### Balanceado
 - **Redução dos bônus de capacidade (`lua/core.lua`):**
