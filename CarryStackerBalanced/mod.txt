@@ -1,25 +1,53 @@
 {
-	"blt_version": 2,
-	"name": "CarryStackerBalanced [DG Fork]",
-	"description": "Permite carregar multiplas bolsas de acordo com o peso, armadura equipada e skills Transporter / Juggernaut / Iron Man (compativel com Restoration Mod e Monkeepers).",
-	"author": "DG / enragedpixel (Carry-Stacker-Reloaded base)",
-	"contact": "https://github.com/dgmods-pd2/CarryStackerBalanced",
-	"version": "1.0.6",
-	"priority": -5,
-	"color": "0.2 0.75 1",
-	"updates": [
-		{
-			"identifier": "CarryStackerBalanced",
-			"host": {
-				"meta": "https://raw.githubusercontent.com/dgmods-pd2/CarryStackerBalanced/main/updates/meta.json"
-			}
-		}
-	],
-	"hooks": [
-		{ "hook_id": "lib/managers/localizationmanager", "script_path": "lua/localizationmanager.lua" },
-		{ "hook_id": "lib/managers/playermanager", "script_path": "lua/playermanager.lua" },
-		{ "hook_id": "lib/managers/hud/hudtemp", "script_path": "lua/hudtemp.lua" },
-		{ "hook_id": "lib/units/beings/player/states/playercarry", "script_path": "lua/playercarry.lua" },
-		{ "hook_id": "lib/units/interactions/interactionext", "script_path": "lua/interactionext.lua" }
-	]
+  "name": "CarryStackerBalanced [DG Fork]",
+  "description": "Carry Stacker Reloaded - Now both nerfed and better at the same time!",
+  "author": "Lordmau5, enragedpixel, theo-ardouin, m-alorda",
+  "contact": "https://github.com/dgmods-pd2/CarryStackerBalanced",
+  "version": "2.0.0",
+  "image": "CarryStackerReloaded.png",
+  "color": "200 50 120",
+  "blt_version": 2,
+  "hooks": [
+    {
+      "hook_id": "lib/network/base/clientnetworksession",
+      "script_path": "lua/hooks/networkhandler.lua"
+    },
+    {
+      "hook_id": "lib/managers/menumanager",
+      "script_path": "lua/hooks/configuration_menu.lua"
+    },
+    {
+      "hook_id": "lib/managers/playermanager",
+      "script_path": "lua/hooks/playermanager.lua"
+    },
+    {
+      "hook_id": "lib/units/beings/player/states/playerstandard",
+      "script_path": "lua/hooks/playerstandard.lua"
+    },
+    {
+      "hook_id": "lib/units/beings/player/states/playercarry",
+      "script_path": "lua/hooks/playercarry.lua"
+    },
+    {
+      "hook_id": "lib/managers/playermanager",
+      "script_path": "lua/hooks/antianticheat.lua"
+    },
+    {
+      "hook_id": "lib/units/interactions/interactionext",
+      "script_path": "lua/hooks/interactionext.lua"
+    },
+    {
+      "hook_id": "lib/managers/group_ai_states/groupaistatebase",
+      "script_path": "lua/hooks/groupaistatebase.lua"
+    }
+  ],
+  "updates": [
+    {
+      "identifier": "CarryStackerBalanced",
+      "host": {
+        "meta": "https://raw.githubusercontent.com/dgmods-pd2/CarryStackerBalanced/main/updates/meta.json"
+      }
+    }
+  ],
+  "priority": "-5"
 }

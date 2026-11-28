@@ -1,5 +1,13 @@
 # Changelog — CarryStackerBalanced [DG Fork]
 
+## [2.0.0] - 2026-11-28
+### Refatorado
+- **Base migrada para `enragedpixel/Carry-Stacker-Reloaded` (v1.10.4):** Substituído o núcleo experimental pelo código validado do *Carry Stacker Reloaded* (incluindo `CarryInteractionExt:can_select`, `IntimitateInteractionExt:_interact_blocked`, `antianticheat.lua` e `PlayerManager:drop_carry`).
+- **Regra balanceada por Skills e Armadura preservada (`lua/bltcs_methods.lua`):**
+  - Base: `1.0` | Transporter: `+0.25` Basic / `+0.25` Aced | Iron Man: `+0.25` Basic / `+0.25` Aced | Armaduras: Flak `+0.15`, CTV `+0.25`, ICTV `+0.75`.
+  - Combo completo (`Transporter Aced + Iron Man Aced + ICTV`): `4.00` (permite 2 ouros ou 2 motores).
+  - Suporte também a pilhas de loot (`BaseInteractionExt:_interact_blocked` em `lua/hooks/interactionext.lua`).
+
 ## [1.0.6] - 2026-11-28
 ### Corrigido
 - **Detecção de `player == nil` e prioridade de carregamento (`lua/interactionext.lua`, `mod.txt`):**
