@@ -3,7 +3,15 @@ local master_CarryInteractionExt_interact_blocked = CarryInteractionExt._interac
 local master_CarryInteractionExt_can_select = CarryInteractionExt.can_select
 local master_BaseInteractionExt_interact_blocked = BaseInteractionExt._interact_blocked
 
+local function is_local_player(unit)
+	local local_player = managers.player and managers.player:player_unit()
+	return not alive(unit) or not alive(local_player) or unit == local_player
+end
+
 function BaseInteractionExt:_interact_blocked(player)
+	if not is_local_player(player) then
+		return master_BaseInteractionExt_interact_blocked(self, player)
+	end
 	if BLT_CarryStacker:GetModState() ~= BLT_CarryStacker.STATES.DISABLED and self._tweak_data and (self._tweak_data.blocked_hint == "carry_block" or self._tweak_data.carry_id ~= nil) then
 		local cid = self._tweak_data.carry_id or (alive(self._unit) and self._unit:carry_data() and self._unit:carry_data():carry_id())
 		return not managers.player:can_carry(cid)
@@ -12,6 +20,9 @@ function BaseInteractionExt:_interact_blocked(player)
 end
 
 function IntimitateInteractionExt:_interact_blocked(player)
+	if not is_local_player(player) then
+		return master_IntimitateInteractionExt_interact_blocked(self, player)
+	end
 	local logger = BLT_CarryStacker.Log
 	logger("Called IntimitateInteractionExt:_interact_blocked")
 	if BLT_CarryStacker:GetModState() == BLT_CarryStacker.STATES.DISABLED then
@@ -39,6 +50,9 @@ function IntimitateInteractionExt:_interact_blocked(player)
 end
 
 function CarryInteractionExt:_interact_blocked(player)
+	if not is_local_player(player) then
+		return master_CarryInteractionExt_interact_blocked(self, player)
+	end
 	local logger = BLT_CarryStacker.Log
 	logger("Called CarryInteractionExt:_interact_blocked")
 	if BLT_CarryStacker:GetModState() == BLT_CarryStacker.STATES.DISABLED then
@@ -53,6 +67,9 @@ function CarryInteractionExt:_interact_blocked(player)
 end
 
 function CarryInteractionExt:can_select(player)
+	if not is_local_player(player) then
+		return master_CarryInteractionExt_can_select(self, player)
+	end
 	local logger = BLT_CarryStacker.RLog
 	logger("Request to check whether the player can select a bag")
 	if BLT_CarryStacker:GetModState() ~= BLT_CarryStacker.STATES.ENABLED then
