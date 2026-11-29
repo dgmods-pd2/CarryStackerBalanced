@@ -295,13 +295,17 @@ function BLT_CarryStacker:CSB_GetMaxCapacity()
     end
     local has_t_basic = pm:has_category_upgrade("player", "armor_carry_bonus") or pm:has_category_upgrade("carry", "interact_speed_multiplier")
     local has_t_aced = pm:has_category_upgrade("carry", "movement_penalty_nullifier") or pm:has_category_upgrade("carry", "throw_distance_multiplier")
-    local has_i_basic = pm:has_category_upgrade("player", "unpierceable_armor")
-    local has_i_aced = pm:has_category_upgrade("player", "armor_full_damage_absorb")
+    local has_i_basic = pm:has_category_upgrade("player", "shield_knock")
+    local has_i_aced = pm:has_category_upgrade("player", "bullet_shield_knock") or pm:has_category_upgrade("player", "armor_regen_timer_multiplier")
+    local has_bp_basic = pm:has_category_upgrade("player", "unpierceable_armor")
+    local has_bp_aced = pm:has_category_upgrade("player", "armor_full_damage_absorb") or pm:has_category_upgrade("player", "armor_regen_timer_multiplier_tier")
 
     if has_t_basic then cap = cap + 0.25 end
     if has_t_aced then cap = cap + 0.25 end
     if has_i_basic then cap = cap + 0.25 end
     if has_i_aced then cap = cap + 0.25 end
+    if has_bp_basic then cap = cap + 0.25 end
+    if has_bp_aced then cap = cap + 0.25 end
 
     local armor_id = managers.blackmarket and managers.blackmarket:equipped_armor()
     if armor_id and CSB_ARMOR_BONUS[armor_id] then
@@ -309,6 +313,10 @@ function BLT_CarryStacker:CSB_GetMaxCapacity()
     end
     if has_t_aced and has_i_aced and armor_id == "level_7" then
         cap = cap + 1.25
+    elseif has_t_aced and has_bp_aced and armor_id == "level_6" then
+        cap = cap + 0.50
+    elseif has_bp_aced then
+        cap = cap + 0.25
     end
     return cap
 end
