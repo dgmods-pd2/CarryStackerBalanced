@@ -313,7 +313,8 @@ function BLT_CarryStacker:CSB_GetMaxCapacity()
     end
     if has_t_aced and has_i_aced and armor_id == "level_7" then
         cap = cap + 1.25
-    elseif has_t_aced and has_bp_aced and armor_id == "level_6" then
+    end
+    if has_t_aced and has_bp_aced and armor_id == "level_6" then
         cap = cap + 0.50
     elseif has_bp_aced then
         cap = cap + 0.25
